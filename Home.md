@@ -104,7 +104,7 @@ Enjoy!
 </td>
 <td width="50%">
     <a href="https://github.com/PHSKC-APDE/apde.graphs/wiki/bump_plot">
-        <img src="https://github.com/PHSKC-APDE/apde.graphs/wiki/trend_line_chi_files/figure-commonmark/display_tweak_default_theme-1.png" width="300" alt="Bump Plot/>
+        <img src="https://github.com/PHSKC-APDE/apde.graphs/wiki/bump_plot_files/figure-commonmark/display_final-1.png" width="300" alt="Bump Plot"/>
     </a>
 </td>
 </tr>
