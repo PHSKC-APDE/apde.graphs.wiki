@@ -135,14 +135,13 @@ plot_raw <- plot_raw +
 
 ## Add APDE customizations
 
-The `apde_caption()`, `apde_theme()`, and `apde_rotate_xlab()` elements
-are from the `apde.graphs` package, not `ggplot2`.
+The `apde_caption()` and `apde_theme()` elements are from the
+`apde.graphs` package, not `ggplot2`.
 
 ``` r
 plot_raw <- plot_raw +
     apde_caption(data_source = 'Synthetic dataset') +
-    apde_theme() +
-    apde_rotate_xlab() # pivots x-axis labels by 45 degrees to reduce crowding
+    apde_theme()
 ```
 
 ![](bar_plot_single_files/figure-commonmark/display_with_theme-1.png)
@@ -153,7 +152,8 @@ Drop legend since it is not useful in this graph.
 
 ``` r
 plot_raw <- plot_raw + 
-  theme(legend.position = 'none')
+  theme(legend.position = 'none', 
+        axis.text.x = element_text(angle = 45, hjust = 1))  # pivot x-axis labels by 45 degrees to reduce crowding
 ```
 
 ![](bar_plot_single_files/figure-commonmark/display_with_tweaked_theme-1.png)
@@ -211,9 +211,8 @@ plot_annotated <- plot_raw +
 
 ``` r
 plot_horizontal <- plot_raw + 
-  coord_flip() +               # rotates the entire plot
-  apde_rotate_xlab(angle = 0,  # rotated x axis labels not needed for horizontal version
-                  hjust = 0.5) # horizontal justification
+  coord_flip() +    # rotates the entire plot
+  theme(axis.text.x = element_text(angle = 0))  # undo the pivot of the x-axis
 ```
 
 ![](bar_plot_single_files/figure-commonmark/display_horizontal-1.png)
@@ -230,8 +229,7 @@ city_order <- sort(unique(plot_raw$data$city), decreasing = TRUE)
 plot_horizontal <- plot_raw + 
   scale_x_discrete(limits = city_order) +
   coord_flip() +                 # rotates the entire plot
-  apde_rotate_xlab(angle = 0,    # rotated x axis labels not needed for horizontal version
-                  hjust = 0.5)   # horizontal justification
+  theme(axis.text.x = element_text(angle = 0))  # undo the pivot of the x-axis
 ```
 
 ![](bar_plot_single_files/figure-commonmark/display_horizontal2-1.png)
@@ -257,4 +255,4 @@ ggsave('ancient_cities_horizontal.jpg',
        dpi = 600)
 ```
 
-– *Updated by dcolombara, 2025-01-09*
+– *Updated by dcolombara, 2025-02-04*
